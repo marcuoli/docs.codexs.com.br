@@ -40,6 +40,7 @@ cp /var/lib/codexdns/codexdns.db \
 | `53` | UDP + TCP | DNS (UDP + TCP) |
 | `853` | TCP | DNS-over-TLS (DoT) — if enabled |
 | `443` | TCP | DNS-over-HTTPS (DoH) — if enabled |
+| `443` | UDP | HTTP/3 for DoH — if enabled, use the configured DoH port |
 | `853` | UDP | DNS-over-QUIC (DoQ) — if enabled |
 | `123` | UDP | NTP server — if enabled |
 | `9190` | TCP | Prometheus metrics — if enabled |

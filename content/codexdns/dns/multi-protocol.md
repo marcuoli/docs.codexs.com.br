@@ -55,30 +55,36 @@ CodexDNS supports multiple DNS protocols simultaneously, allowing clients to que
   ```
 
 ### DoH (DNS over HTTPS)
-- **Port**: 443 (standard), configurable
-- **Path**: `/dns-query` (default), configurable
-- **Description**: DNS queries over HTTPS protocol
-- **Use Case**: Web browsers (Firefox, Chrome), privacy-focused clients
-- **Requirements**:
-  - Valid TLS certificate
-  - HTTPS web server enabled
-- **Configuration**:
-  - Enable via web UI: Server Settings → DNS tab → DoH section
-  - Configure path (default: `/dns-query`)
-  - HTTP/3 support optional (requires additional setup)
-- **Client Example**:
-  ```bash
-  # Using curl
-  curl -H 'accept: application/dns-json' \
-    'https://your-server.com/dns-query?name=example.com&type=A'
-  
-  # Firefox configuration
-  about:config → network.trr.uri = https://your-server.com/dns-query
-  
-  # Chrome configuration
-  chrome://settings → Privacy and security → Use secure DNS
-  → With: https://your-server.com/dns-query
-  ```
+
+Enable DoH in **Server Settings → DNS** and configure a trusted TLS
+certificate and key. The default endpoint is `https://your-server.com/dns-query`.
+HTTPS clients can use HTTP/2 on TCP port 443. In Firefox, set the custom
+DNS over HTTPS provider to this URL. In Chrome, enter it as a custom
+Secure DNS provider. Adjust the hostname, path and port to match the server.
+
+To add **HTTP/3 (DoH3)**, turn on **HTTP/3 Support** (`doh_http3_enabled`,
+off by default) and allow UDP on the same DoH port. Both transports use
+the same certificate, path and DNS policies. The HTTPS listener advertises
+HTTP/3 through `Alt-Svc` when the QUIC listener is available. HTTP/3 uses
+TLS 1.3 with `h3` ALPN and has 0-RTT disabled.
+
+If another service owns the UDP port, HTTP/2 remains available and the
+server logs a warning. Give DoH3 and DoQ separate UDP endpoints. When
+both request the same endpoint, the dedicated DoQ listener binds first.
+
+To verify DoH3, use curl with HTTP/3 support and replace the hostname
+with the name on the certificate. This GET requests the A record for
+`example.com`. Expect an HTTP/3 200 response and `application/dns-message`.
+The `--http3-only` option prevents a fallback to TCP.
+
+```bash
+curl --http3-only -fsS -D - -o /dev/null \
+  -H 'Accept: application/dns-message' \
+  'https://your-server.com/dns-query?dns=AAABAAABAAAAAAAAB2V4YW1wbGUDY29tAAABAAE'
+```
+
+POST requests use `Content-Type: application/dns-message` and the raw
+DNS message in the body. Neither method includes a stream length prefix.
 
 ### DoQ (DNS over QUIC)
 
@@ -117,6 +123,7 @@ Ensure your firewall allows inbound traffic on:
 - UDP/TCP port 53 (UDP and TCP protocols)
 - TCP port 853 (DoT)
 - TCP port 443 (DoH, HTTPS web UI)
+- UDP port 443 (DoH3, only when enabled)
 - UDP port 853 (DoQ)
 
 Example `iptables` rules:
@@ -132,6 +139,9 @@ iptables -A INPUT -p tcp --dport 853 -j ACCEPT
 
 # DoH (HTTPS)
 iptables -A INPUT -p tcp --dport 443 -j ACCEPT
+
+# DoH3 (only when enabled)
+iptables -A INPUT -p udp --dport 443 -j ACCEPT
 
 # DoQ
 iptables -A INPUT -p udp --dport 853 -j ACCEPT
@@ -210,7 +220,7 @@ Protocol status is visible on the dashboard:
 **Problem**: DoH queries are slow.
 
 **Solution**:
-1. Enable HTTP/3: Server Settings → DNS tab → DoH → Enable HTTP/3
+1. Enable HTTP/3: Server Settings → DNS tab → DoH → HTTP/3 Support
 2. Increase connection limits in web server settings
 3. Consider using DoT or DoQ for lower overhead
 4. Check upstream server performance: Dashboard → Upstream Servers
