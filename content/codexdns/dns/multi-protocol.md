@@ -81,20 +81,24 @@ CodexDNS supports multiple DNS protocols simultaneously, allowing clients to que
   ```
 
 ### DoQ (DNS over QUIC)
-- **Port**: 853 (standard), configurable
-- **Description**: DNS queries over QUIC protocol (UDP-based, HTTP/3)
-- **Use Case**: Modern clients requiring low latency and multiplexing
-- **Requirements**:
-  - Valid TLS certificate
-  - QUIC protocol support
-- **Configuration**:
-  - Enable via web UI: Server Settings → DNS tab → DoQ section
-  - Requires TLS settings configured first
-- **Client Example**:
-  ```bash
-  # Using q (DoQ client)
-  q example.com @quic://your-server.com
-  ```
+
+Enable DoQ in **Server Settings → DNS** and allow the configured UDP port
+(default 853). DoQ uses TLS 1.3 with the `doq` application protocol. It
+can share port 853 with DoT because DoT uses TCP. UDP port 53 is reserved
+for conventional DNS.
+
+Configure the certificate and key together using `doq_cert_path` and
+`doq_key_path`, or leave both empty to use the shared TLS certificate.
+The certificate must cover the server name used by clients. A bind or
+certificate failure leaves DoQ offline while the other listeners continue.
+
+Each standard query uses its own bidirectional stream on a reusable QUIC
+connection. The listener uses the DNS TCP read, write and idle timeouts
+and counts incomplete streams against the configured query limit.
+It accepts queries after the handshake and does not enable 0-RTT.
+
+Test with a client that trusts the server certificate, for example
+`q example.com @quic://your-server.com`.
 
 ## Multi-Protocol Setup
 
