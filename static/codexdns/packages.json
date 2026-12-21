@@ -1,7 +1,51 @@
 {
-  "latest": "0.5.20261106.1",
-  "updated": "2026-11-06",
+  "latest": "0.5.20261219.11",
+  "updated": "2026-12-21",
   "releases": [
+    {
+      "version": "0.5.20261219.11",
+      "release_date": "2026-12-21",
+      "rpm": {
+        "filename": "codexdns-0.5.20261219.11-1.el9.x86_64.rpm",
+        "url": "https://docs.codexs.com.br/codexdns/packages/codexdns-0.5.20261219.11-1.el9.x86_64.rpm",
+        "sha256": "8ea76fd9497fe6bd02a49666b7bd4965b1e9c63e96696fc1506f009878124c00"
+      },
+      "apk": {
+        "filename": "codexdns-0.5.20261219.11-r1.apk",
+        "url": "https://docs.codexs.com.br/codexdns/packages/codexdns-0.5.20261219.11-r1.apk",
+        "sha256": "ceb255675556cf073c3af2dc9b30e3d6c127a27482d00aabe7de448b5ad87f22"
+      },
+      "deb": {
+        "filename": "codexdns_0.5.20261219.11-1_amd64.deb",
+        "url": "https://docs.codexs.com.br/codexdns/packages/codexdns_0.5.20261219.11-1_amd64.deb",
+        "sha256": "35e44fd62355d0689d3a3a36fd543b8254781d5f36c6882479c1432c1afbcd3a"
+      },
+      "rpm_el10": {
+        "filename": "codexdns-0.5.20261219.11-1.el10.x86_64.rpm",
+        "url": "https://docs.codexs.com.br/codexdns/packages/codexdns-0.5.20261219.11-1.el10.x86_64.rpm",
+        "sha256": "6c8a3a234ba11df736949b2cc29b2babf63cdc9c6ef0d1c0dbcaac0768008d64"
+      },
+      "rpm_el9_aarch64": {
+        "filename": "codexdns-0.5.20261219.11-1.el9.aarch64.rpm",
+        "url": "https://docs.codexs.com.br/codexdns/packages/codexdns-0.5.20261219.11-1.el9.aarch64.rpm",
+        "sha256": "eac8a194af43446bbad64bb04b13fc51bd9e9b93df07bf2b48bd6c2a4c8f6652"
+      },
+      "rpm_el10_aarch64": {
+        "filename": "codexdns-0.5.20261219.11-1.el10.aarch64.rpm",
+        "url": "https://docs.codexs.com.br/codexdns/packages/codexdns-0.5.20261219.11-1.el10.aarch64.rpm",
+        "sha256": "a847e09ecdb52c3767af2126a65ecedbcdb768c52570c353f5c185827fb9f59a"
+      },
+      "apk_aarch64": {
+        "filename": "codexdns-0.5.20261219.11-r1-aarch64.apk",
+        "url": "https://docs.codexs.com.br/codexdns/packages/codexdns-0.5.20261219.11-r1-aarch64.apk",
+        "sha256": "a6a4ca959f3d8dd6b490e38a51baa812abdc24f79f094946e2a9e0e4f4058003"
+      },
+      "deb_arm64": {
+        "filename": "codexdns_0.5.20261219.11-1_arm64.deb",
+        "url": "https://docs.codexs.com.br/codexdns/packages/codexdns_0.5.20261219.11-1_arm64.deb",
+        "sha256": "27e36a4b2d8be108bb1ccd3bf4d3e1f6e6b9d65536f1be8b704671c6449b326d"
+      }
+    },
     {
       "version": "0.5.20261106.1",
       "release_date": "2026-11-06",
@@ -88,30 +132,6 @@
         "filename": "codexdns_0.5.20261020.1-1_arm64.deb",
         "url": "https://docs.codexs.com.br/codexdns/packages/codexdns_0.5.20261020.1-1_arm64.deb",
         "sha256": "05bb764259b5bc55cc9a8a39b66a46d43fae2838bff53927c9f69d81d549c0c0"
-      }
-    },
-    {
-      "version": "0.5.20260913.5",
-      "release_date": "2026-09-13",
-      "rpm": {
-        "filename": "codexdns-0.5.20260913.5-1.el9.x86_64.rpm",
-        "url": "https://docs.codexs.com.br/codexdns/packages/codexdns-0.5.20260913.5-1.el9.x86_64.rpm",
-        "sha256": "4b0087dea23583d22f293b5a8ac9c6db5f305aa2f3d6f865254216a0b05c83ce"
-      },
-      "apk": {
-        "filename": "codexdns-0.5.20260913.5-r1.apk",
-        "url": "https://docs.codexs.com.br/codexdns/packages/codexdns-0.5.20260913.5-r1.apk",
-        "sha256": "e5a18d36d28cbcf6043e7b1685a19809dbd2efc5b303f1add4beb1e0d55f8e99"
-      },
-      "deb": {
-        "filename": "codexdns_0.5.20260913.5-1_amd64.deb",
-        "url": "https://docs.codexs.com.br/codexdns/packages/codexdns_0.5.20260913.5-1_amd64.deb",
-        "sha256": "5b711cc885b81b84a71e10b90f75674d8c8059aecc31d27756ddc311ac8302f9"
-      },
-      "rpm_el10": {
-        "filename": "codexdns-0.5.20260913.5-1.el10.x86_64.rpm",
-        "url": "https://docs.codexs.com.br/codexdns/packages/codexdns-0.5.20260913.5-1.el10.x86_64.rpm",
-        "sha256": "828c8e518316ba711bc7f81b00d31c6b04e4f8b2c489aabb529ccac52757bd46"
       }
     }
   ]
